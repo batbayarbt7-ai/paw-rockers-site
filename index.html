@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>РОК САРВУУ — Амьтдын хайртай хоол 🐾🎸</title>
+<style>
+  :root{
+    --amber:#E8A03D; --amber-dark:#C77F1E; --amber-light:#F6C77A;
+    --ink:#2A1E12; --cream:#FFF8EE; --card:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Roboto,Arial,sans-serif;}
+  body{background:var(--cream);color:var(--ink);line-height:1.6;}
+  a{text-decoration:none;color:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px;}
+
+  /* HEADER */
+  header{background:var(--ink);color:var(--cream);padding:14px 0;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.2);}
+  .nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-size:24px;font-weight:800;letter-spacing:1px;color:var(--amber);}
+  .logo span{color:var(--cream);}
+  .nav a.navlink{margin-left:22px;font-weight:600;font-size:15px;}
+  .nav a.navlink:hover{color:var(--amber);}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,var(--amber) 0%,var(--amber-dark) 100%);color:#fff;padding:70px 0;text-align:center;}
+  .hero h1{font-size:52px;font-weight:800;letter-spacing:2px;margin-bottom:10px;text-shadow:0 3px 8px rgba(0,0,0,.2);}
+  .hero .moon{color:#FFF1D6;}
+  .hero p{font-size:20px;max-width:600px;margin:0 auto 26px;opacity:.95;}
+  .btn{display:inline-block;background:var(--ink);color:#fff;padding:14px 34px;border-radius:40px;font-weight:700;font-size:17px;transition:.2s;border:2px solid transparent;}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.25);}
+  .btn.outline{background:transparent;border-color:#fff;}
+
+  /* SECTION TITLES */
+  .sec{padding:60px 0;}
+  .sec h2{text-align:center;font-size:34px;color:var(--amber-dark);margin-bottom:8px;}
+  .sec .subtitle{text-align:center;color:#7a6a55;margin-bottom:40px;font-size:17px;}
+
+  /* BAND */
+  .band{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;}
+  .member{background:var(--card);border-radius:18px;padding:24px 14px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.06);transition:.2s;}
+  .member:hover{transform:translateY(-6px);box-shadow:0 10px 24px rgba(200,127,30,.2);}
+  .member .emoji{font-size:46px;}
+  .member h4{margin:10px 0 4px;color:var(--amber-dark);font-size:17px;}
+  .member small{color:#8a7a64;}
+
+  /* PRODUCTS */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px;}
+  .product{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.07);transition:.2s;display:flex;flex-direction:column;}
+  .product:hover{transform:translateY(-5px);box-shadow:0 12px 28px rgba(0,0,0,.12);}
+  .product .img{height:180px;background:var(--amber-light);display:flex;align-items:center;justify-content:center;font-size:64px;}
+  .product .body{padding:18px;flex:1;display:flex;flex-direction:column;}
+  .product h3{font-size:18px;margin-bottom:6px;}
+  .product .desc{color:#7a6a55;font-size:14px;flex:1;margin-bottom:12px;}
+  .product .price{font-size:22px;font-weight:800;color:var(--amber-dark);margin-bottom:12px;}
+  .product .order{background:var(--amber);color:#fff;text-align:center;padding:11px;border-radius:30px;font-weight:700;transition:.2s;}
+  .product .order:hover{background:var(--amber-dark);}
+
+  /* WHY */
+  .why{background:#fff;}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .why-card{padding:26px;border-radius:16px;background:var(--cream);}
+  .why-card .ic{font-size:34px;margin-bottom:10px;}
+  .why-card h4{color:var(--amber-dark);margin-bottom:6px;}
+  .why-card p{color:#7a6a55;font-size:15px;}
+
+  /* DELIVERY */
+  .delivery{background:var(--ink);color:var(--cream);text-align:center;}
+  .delivery h2{color:var(--amber);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px;}
+  .step{padding:20px;}
+  .step .num{width:50px;height:50px;background:var(--amber);color:var(--ink);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;margin:0 auto 12px;}
+
+  /* ORDER CTA */
+  .cta{background:linear-gradient(135deg,var(--amber) 0%,var(--amber-dark) 100%);color:#fff;text-align:center;padding:60px 0;}
+  .cta h2{color:#fff;font-size:32px;margin-bottom:10px;}
+  .cta p{font-size:18px;margin-bottom:24px;opacity:.95;}
+  .contacts{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+
+  /* FOOTER */
+  footer{background:#1a120a;color:#b9a98f;text-align:center;padding:30px 0;font-size:14px;}
+  footer .logo{justify-content:center;margin-bottom:8px;}
+
+  @media(max-width:768px){
+    .hero h1{font-size:38px;}
+    .band{grid-template-columns:repeat(2,1fr);}
+    .why-grid,.steps{grid-template-columns:1fr;}
+    .nav a.navlink{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <div class="logo">РОК <span class="moon">☾</span>АРВУУ</div>
+    <nav>
+      <a class="navlink" href="#band">Хамтлаг</a>
+      <a class="navlink" href="#products">Бараа</a>
+      <a class="navlink" href="#why">Яагаад бид</a>
+      <a class="navlink" href="#order">Захиалга</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <h1>РОК <span class="moon">☾</span>АРВУУ</h1>
+    <p>Амьтдын хайртай, эзний итгэдэг чанартай хоол. 🐾🎸<br>Хөгжимтэй найзууд, чанартай хоол — нэг дор.</p>
+    <a class="btn" href="#products">Бараа үзэх</a>
+    <a class="btn outline" href="#order" style="margin-left:10px;">Захиалга өгөх</a>
+  </div>
+</section>
+
+<!-- BAND -->
+<section class="sec" id="band">
+  <div class="wrap">
+    <h2>🎸 Манай хамтлаг</h2>
+    <p class="subtitle">Рок Сарвуугийн 5 одтой танилц — амьтан бүрд нэг найз</p>
+    <div class="band">
+      <div class="member"><div class="emoji">🐈‍⬛</div><h4>Bombay</h4><small>Дуучин + гитар</small></div>
+      <div class="member"><div class="emoji">🐕</div><h4>Doodle</h4><small>Лид гитар</small></div>
+      <div class="member"><div class="emoji">😾</div><h4>Grumpy</h4><small>Төгөлдөр хуур</small></div>
+      <div class="member"><div class="emoji">🐕‍🦺</div><h4>Доберман</h4><small>Бөмбөр</small></div>
+      <div class="member"><div class="emoji">🐱</div><h4>Two-Face</h4><small>Бас гитар</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="sec" id="products" style="background:#FBEFDC;">
+  <div class="wrap">
+    <h2>🛒 Бидний бараа</h2>
+    <p class="subtitle">Чанартай хоол — шударга үнэ. (Жишээ бараа — өөрийн бараагаар солино)</p>
+    <div class="grid">
+
+      <div class="product">
+        <div class="img">🦴</div>
+        <div class="body">
+          <h3>Насанд хүрсэн нохойн хоол</h3>
+          <p class="desc">Шинэ махан найрлага, бүх үүлдэрт тохиромжтой. 10кг.</p>
+          <div class="price">75,000₮</div>
+          <a class="order" href="#order">Захиалах</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="img">🐟</div>
+        <div class="body">
+          <h3>Муурны хоол — загас</h3>
+          <p class="desc">Гялалзсан үс, эрүүл арьс. Загас + тахианы найрлага. 1.5кг.</p>
+          <div class="price">28,000₮</div>
+          <a class="order" href="#order">Захиалах</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="img">🍖</div>
+        <div class="body">
+          <h3>Махан зайдас (амттан)</h3>
+          <p class="desc">Сургалт, шагналд тохиромжтой шинэ махан зайдас. 500гр.</p>
+          <div class="price">14,000₮</div>
+          <a class="order" href="#order">Захиалах</a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="img">💊</div>
+        <div class="body">
+          <h3>Мульти витамин 11+</h3>
+          <p class="desc">Дархлаа, өсөлт хөгжлийг дэмжих цогц витамин. 180ш.</p>
+          <div class="price">25,000₮</div>
+          <a class="order" href="#order">Захиалах</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec why" id="why">
+  <div class="wrap">
+    <h2>❤️ Яагаад Рок Сарвуу?</h2>
+    <p class="subtitle">Бид зүгээр хоол зардаггүй — эзэн & амьтдын хайртай брэнд бүтээдэг</p>
+    <div class="why-grid">
+      <div class="why-card"><div class="ic">✅</div><h4>Чанар нь батлагдсан</h4><p>Мал эмнэлгийн шалгалтаас өнгөрсөн, итгэлтэй хоол.</p></div>
+      <div class="why-card"><div class="ic">🚚</div><h4>Хурдан хүргэлт</h4><p>Захиалгаа 1–2 хоногийн дотор гэрт чинь хүргэнэ.</p></div>
+      <div class="why-card"><div class="ic">💬</div><h4>Дулаан үйлчилгээ</h4><p>Найз шиг хурдан хариу, асуултад тань туслана.</p></div>
+      <div class="why-card"><div class="ic">🎸</div><h4>Хөгжилтэй брэнд</h4><p>Рок Сарвуугийн 5 одтой хамт амьтнаа хайрла.</p></div>
+      <div class="why-card"><div class="ic">🤝</div><h4>Шударга үнэ</h4><p>Хэт өндөр үнэ тогтоодоггүй — зөв үнэ, зөв чанар.</p></div>
+      <div class="why-card"><div class="ic">🐾</div><h4>Амьтанд ээлтэй</h4><p>Бид амьтдад юу өгч байгаагаа нуудаггүй.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="sec delivery">
+  <div class="wrap">
+    <h2>🚚 Хэрхэн захиалах вэ?</h2>
+    <div class="steps">
+      <div class="step"><div class="num">1</div><h4>Сонгох</h4><p>Барааг сонгоод "Захиалах" дар.</p></div>
+      <div class="step"><div class="num">2</div><h4>Холбогдох</h4><p>Messenger/утсаар хаяг, тоогоо хэл.</p></div>
+      <div class="step"><div class="num">3</div><h4>Хүлээн авах</h4><p>1–2 хоногт гэрт чинь хүргэнэ.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER CTA -->
+<section class="cta" id="order">
+  <div class="wrap">
+    <h2>📦 Захиалга өгөх</h2>
+    <p>Доорх сувгаар бидэнтэй холбогдоорой — найз шиг хүлээж авна! 🐾</p>
+    <div class="contacts">
+      <a class="btn" href="https://www.facebook.com/" target="_blank">💬 Facebook Messenger</a>
+      <a class="btn" href="https://instagram.com/pawteam5" target="_blank">📷 Instagram @pawteam5</a>
+      <a class="btn outline" href="tel:+976">📞 Утас: ____-____</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="logo">РОК <span style="color:#E8A03D">☾</span>АРВУУ</div>
+    <p>Амьтдын хайртай хоол · Улаанбаатар, Монгол · © 2026 Рок Сарвуу</p>
+  </div>
+</footer>
+
+</body>
+</html>
